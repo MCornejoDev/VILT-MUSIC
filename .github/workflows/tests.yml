@@ -40,6 +40,12 @@ jobs:
       - name: Install Dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Audit Node dependencies
+        run: npm audit
+
+      - name: Audit PHP dependencies
+        run: composer audit --locked
+
       - name: Copy Environment File
         run: cp .env.example .env
 
