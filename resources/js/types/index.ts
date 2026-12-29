@@ -2,7 +2,7 @@ import type { LucideIcon } from '@lucide/vue';
 import type { PageProps } from '@inertiajs/core';
 
 export interface Auth {
-    user: User;
+    user: User | null;
 }
 
 export interface BreadcrumbItem {

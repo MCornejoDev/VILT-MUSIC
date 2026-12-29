@@ -69,9 +69,7 @@ const { value: cover, errorMessage: coverError, handleBlur: coverBlur } = useFie
 const onSubmit = handleSubmit((values) => {
     const formData = new FormData();
 
-    if (values.cover && values.cover.length > 0) {
-        formData.append('cover', values.cover[0].file);
-    }
+    formData.append('cover', values.cover);
 
     for (const key in values) {
         if (key !== 'cover') {

@@ -12,6 +12,7 @@ export default defineConfig({
         }),
         vue({
             template: {
+                compilerOptions: { isCustomElement: (tag) => tag === 'file-pond' },
                 transformAssetUrls: {
                     base: null,
                     includeAbsolute: false,
