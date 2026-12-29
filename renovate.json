@@ -1,0 +1,78 @@
+
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        ":enableVulnerabilityAlerts"
+    ],
+    "ignorePaths": [
+        "**/vendor/**",
+        "**/node_modules/**",
+        "**/storage/**",
+        "**/bootstrap/cache/**",
+        "**/dist/**",
+        "**/.venv/**"
+    ],
+    "timezone": "Europe/Madrid",
+    "dependencyDashboard": true,
+    "dependencyDashboardAutoclose": true,
+    "dependencyDashboardTitle": "Dependency Dashboard",
+    "prConcurrentLimit": 5,
+    "prHourlyLimit": 2,
+    "automerge": false,
+    "automergeType": "pr",
+    "platformAutomerge": false,
+    "ignoreTests": false,
+    "minimumReleaseAgeBehaviour": "timestamp-required",
+    "vulnerabilityAlerts": {
+        "enabled": true,
+        "automerge": false,
+        "minimumReleaseAge": null,
+        "dependencyDashboardApproval": false,
+        "vulnerabilityFixStrategy": "lowest",
+        "addLabels": [
+            "security",
+            "priority"
+        ]
+    },
+    "packageRules": [
+        {
+            "description": "Automatic stable patch updates",
+            "matchUpdateTypes": ["patch"],
+            "minimumReleaseAge": "7 days",
+            "automerge": true,
+            "addLabels": ["patch", "automerge"]
+        },
+        {
+            "description": "Automatic stable minor updates",
+            "matchUpdateTypes": ["minor"],
+            "minimumReleaseAge": "14 days",
+            "automerge": true,
+            "addLabels": ["minor", "automerge"]
+        },
+        {
+            "description": "Manual updates for unstable packages",
+            "matchCurrentVersion": "/^0\\./",
+            "automerge": false
+        },
+        {
+            "description": "Manual major updates",
+            "matchUpdateTypes": ["major"],
+            "automerge": false,
+            "dependencyDashboardApproval": true,
+            "addLabels": ["major", "manual-review"]
+        },
+        {
+            "description": "Manual infrastructure updates",
+            "matchDatasources": ["docker"],
+            "automerge": false,
+            "addLabels": ["infrastructure"]
+        },
+        {
+            "description": "Manual CI/CD updates",
+            "matchManagers": ["github-actions"],
+            "automerge": false,
+            "addLabels": ["ci-cd", "manual-review"]
+        }
+    ]
+}
