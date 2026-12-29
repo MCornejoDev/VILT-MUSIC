@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { Eye, Pencil, Trash } from 'lucide-vue-next';
+import { Eye, Pencil, Trash } from '@lucide/vue';
 import { TableRow, TableCell } from '@/components/ui/table';
 import { Album } from '@/types/models/album';
 

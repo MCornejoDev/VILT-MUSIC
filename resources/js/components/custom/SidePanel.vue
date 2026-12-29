@@ -132,6 +132,8 @@ function onPanelClick(event: MouseEvent) {
 </template>
 
 <style scoped>
+@reference "../../../css/app.css";
+
 /* Scrollbar personalizada - No disponible como clases Tailwind */
 .scrollbar-thin {
     scrollbar-width: thin;
